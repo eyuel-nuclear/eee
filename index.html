@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bank Simulation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="login-container" class="container">
+    <h2>Login</h2>
+    <form id="login-form">
+      <label for="username">Username:</label>
+      <input type="text" id="username" required />
+      
+      <label for="password">Password:</label>
+      <input type="password" id="password" required />
+      
+      <button type="submit">Login</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </div>
+
+  <div id="dashboard" class="container hidden">
+    <h2>Welcome, <span id="user-name"></span></h2>
+    <p>Account Balance: $<span id="balance">0.00</span></p>
+    
+    <div class="transaction">
+      <h3>Deposit</h3>
+      <input type="number" id="deposit-amount" min="0" step="0.01" />
+      <button id="deposit-btn">Deposit</button>
+    </div>
+    
+    <div class="transaction">
+      <h3>Withdraw</h3>
+      <input type="number" id="withdraw-amount" min="0" step="0.01" />
+      <button id="withdraw-btn">Withdraw</button>
+    </div>
+
+    <div class="transaction">
+      <h3>Transfer Money</h3>
+      <input type="text" id="transfer-user" placeholder="User to transfer to" />
+      <input type="number" id="transfer-amount" min="0" step="0.01" />
+      <button id="transfer-btn">Transfer</button>
+    </div>
+
+    <h3>Transaction History</h3>
+    <ul id="transaction-history"></ul>
+    
+    <button id="logout-btn">Logout</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
